@@ -148,13 +148,13 @@
     const petalMat = new THREE.MeshPhysicalMaterial({
       map: tex,
       bumpMap: textures.petalBump,
-      bumpScale: 0.011,
+      bumpScale: 0.020,
       emissive: emissiveHex,
-      emissiveIntensity: variant === 'cream' ? 0.06 : 0.09,
-      roughness: 0.42,
-      clearcoat: 0.18,
-      clearcoatRoughness: 0.45,
-      sheen: 0.35,
+      emissiveIntensity: variant === 'cream' ? 0.02 : 0.06,
+      roughness: variant === 'cream' ? 0.50 : 0.44,
+      clearcoat: variant === 'cream' ? 0.10 : 0.18,
+      clearcoatRoughness: 0.48,
+      sheen: variant === 'cream' ? 0.18 : 0.30,
       sheenColor: new THREE.Color(sheenHex),
       side: THREE.DoubleSide
     });

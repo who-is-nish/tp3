@@ -104,36 +104,45 @@
       grad.addColorStop(0.94, '#fb7185');
       grad.addColorStop(1.00, '#ffd1d9');
     } else {
-      grad.addColorStop(0.00, '#c2416d');
-      grad.addColorStop(0.16, '#ec84a7');
-      grad.addColorStop(0.38, '#fce7f0');
-      grad.addColorStop(0.72, '#fff9fb');
-      grad.addColorStop(0.92, '#f9a8c9');
-      grad.addColorStop(1.00, '#e36496');
+      // Richer rose-to-pearl contrast so pinkish-white ribbons stay crisp & detailed
+      grad.addColorStop(0.00, '#9d1d4d');
+      grad.addColorStop(0.18, '#db4f82');
+      grad.addColorStop(0.38, '#f3c1d4');
+      grad.addColorStop(0.66, '#f6ebf0');
+      grad.addColorStop(0.88, '#f4a3c3');
+      grad.addColorStop(1.00, '#cc3d73');
     }
 
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
 
-    // Subtle glowing translucent wavy margin edge
-    const edgeGlow = ctx.createLinearGradient(0, 0, size, 0);
-    edgeGlow.addColorStop(0.00, variant === 'red' ? 'rgba(255,215,222,0.55)' : 'rgba(244,114,160,0.45)');
-    edgeGlow.addColorStop(0.14, 'rgba(255,255,255,0)');
-    edgeGlow.addColorStop(0.86, 'rgba(255,255,255,0)');
-    edgeGlow.addColorStop(1.00, variant === 'red' ? 'rgba(255,215,222,0.55)' : 'rgba(244,114,160,0.45)');
-    ctx.fillStyle = edgeGlow;
+    // Shaded translucent border edges so curled wavy ribbons pop cleanly
+    const edgeShade = ctx.createLinearGradient(0, 0, size, 0);
+    if (variant === 'red') {
+      edgeShade.addColorStop(0.00, 'rgba(255,215,222,0.55)');
+      edgeShade.addColorStop(0.14, 'rgba(255,255,255,0)');
+      edgeShade.addColorStop(0.86, 'rgba(255,255,255,0)');
+      edgeShade.addColorStop(1.00, 'rgba(255,215,222,0.55)');
+    } else {
+      edgeShade.addColorStop(0.00, 'rgba(180,55,105,0.68)');
+      edgeShade.addColorStop(0.16, 'rgba(220,105,150,0.18)');
+      edgeShade.addColorStop(0.50, 'rgba(255,255,255,0)');
+      edgeShade.addColorStop(0.84, 'rgba(220,105,150,0.18)');
+      edgeShade.addColorStop(1.00, 'rgba(180,55,105,0.68)');
+    }
+    ctx.fillStyle = edgeShade;
     ctx.fillRect(0, 0, size, size);
 
-    // Fine raised central midrib & crinkled parallel veins
-    ctx.strokeStyle = variant === 'red' ? 'rgba(255,232,236,0.48)' : 'rgba(220,90,140,0.34)';
-    ctx.lineWidth = 5;
+    // Crisp raised central midrib & crinkled parallel veins
+    ctx.strokeStyle = variant === 'red' ? 'rgba(255,232,236,0.52)' : 'rgba(195,52,108,0.66)';
+    ctx.lineWidth = variant === 'red' ? 5 : 7;
     ctx.beginPath();
     ctx.moveTo(128, size);
     ctx.lineTo(128, 0);
     ctx.stroke();
 
-    ctx.lineWidth = 1.4;
-    ctx.strokeStyle = variant === 'red' ? 'rgba(255,190,202,0.24)' : 'rgba(230,130,170,0.22)';
+    ctx.lineWidth = variant === 'red' ? 1.5 : 2.1;
+    ctx.strokeStyle = variant === 'red' ? 'rgba(255,190,202,0.26)' : 'rgba(185,68,118,0.40)';
     for (let i = -7; i <= 7; i++) {
       if (i === 0) continue;
       ctx.beginPath();
@@ -144,7 +153,7 @@
       ctx.stroke();
     }
 
-    addVelvetGrain(ctx, size, 0.035);
+    addVelvetGrain(ctx, size, 0.04);
     return finalizeTex(canvas, true);
   }
 
@@ -168,11 +177,12 @@
       grad.addColorStop(0.95, '#fb5b75');
       grad.addColorStop(1.00, '#ff9aa8');
     } else {
-      grad.addColorStop(0.00, '#e5d48a');
-      grad.addColorStop(0.16, '#f8ecc2');
-      grad.addColorStop(0.54, '#fffaf0');
-      grad.addColorStop(0.84, '#ffe4e9');
-      grad.addColorStop(1.00, '#f48fb1');
+      // Soft butter-ivory cream (avoids flat pure-white clipping) with clear rose flame lip
+      grad.addColorStop(0.00, '#c7ab48');
+      grad.addColorStop(0.16, '#e6d388');
+      grad.addColorStop(0.50, '#f2e9d2');
+      grad.addColorStop(0.80, '#f2c8d4');
+      grad.addColorStop(1.00, '#dc6b96');
     }
 
     ctx.fillStyle = grad;
@@ -184,9 +194,9 @@
       const xTop = 128 + i * 16;
       const streak = ctx.createLinearGradient(xBase, size, xTop, 10);
       if (variant === 'cream') {
-        streak.addColorStop(0, 'rgba(235, 195, 110, 0.28)');
-        streak.addColorStop(0.55, 'rgba(255, 255, 255, 0.14)');
-        streak.addColorStop(1, 'rgba(244, 114, 160, 0.36)');
+        streak.addColorStop(0, 'rgba(176, 134, 34, 0.42)');
+        streak.addColorStop(0.52, 'rgba(205, 168, 128, 0.22)');
+        streak.addColorStop(1, 'rgba(210, 82, 132, 0.56)');
       } else if (variant === 'red') {
         streak.addColorStop(0, 'rgba(30, 4, 12, 0.36)');
         streak.addColorStop(0.5, 'rgba(255, 90, 120, 0.14)');
@@ -215,8 +225,8 @@
       blotch.addColorStop(0.6, 'rgba(240, 210, 190, 0.22)');
       blotch.addColorStop(1, 'rgba(0, 0, 0, 0)');
     } else {
-      blotch.addColorStop(0, 'rgba(230, 198, 72, 0.72)');
-      blotch.addColorStop(0.65, 'rgba(245, 224, 145, 0.25)');
+      blotch.addColorStop(0, 'rgba(176, 134, 28, 0.82)');
+      blotch.addColorStop(0.65, 'rgba(206, 174, 86, 0.36)');
       blotch.addColorStop(1, 'rgba(0, 0, 0, 0)');
     }
     ctx.fillStyle = blotch;
@@ -224,10 +234,11 @@
 
     // Side edge ambient occlusion for sculpted cup separation
     const sideShade = ctx.createLinearGradient(0, 0, size, 0);
-    sideShade.addColorStop(0.00, 'rgba(0, 0, 0, 0.20)');
-    sideShade.addColorStop(0.18, 'rgba(0, 0, 0, 0)');
-    sideShade.addColorStop(0.82, 'rgba(0, 0, 0, 0)');
-    sideShade.addColorStop(1.00, 'rgba(0, 0, 0, 0.20)');
+    const ao = variant === 'cream' ? 0.34 : 0.22;
+    sideShade.addColorStop(0.00, `rgba(62, 42, 32, ${ao})`);
+    sideShade.addColorStop(0.20, 'rgba(0, 0, 0, 0)');
+    sideShade.addColorStop(0.80, 'rgba(0, 0, 0, 0)');
+    sideShade.addColorStop(1.00, `rgba(62, 42, 32, ${ao})`);
     ctx.fillStyle = sideShade;
     ctx.fillRect(0, 0, size, size);
 
@@ -265,69 +276,71 @@
     return finalizeTex(canvas, false);
   }
 
-  function createRhododendronCorollaTexture() {
+  function createRhododendronPetalTexture(freckleStrength) {
     const size = 256;
     const { canvas, ctx } = createCanvas(size);
 
-    // Wraparound UV texture for continuous 5-lobed fused bell:
-    // v=0 (bottom) = slender butter-yellow nectar throat; v=1 (top) = ivory-white ruffled lip
-    const grad = ctx.createLinearGradient(0, size, 0, 0);
-    grad.addColorStop(0.00, '#c2c84b');
-    grad.addColorStop(0.18, '#e8dc62');
-    grad.addColorStop(0.38, '#fcf2a4');
-    grad.addColorStop(0.62, '#fffce0');
-    grad.addColorStop(0.84, '#fffef7');
-    grad.addColorStop(1.00, '#ffffff');
+    // Distinct yellow-chartreuse throat fading into sculpted creamy ivory (no white blowout)
+    const grad = ctx.createLinearGradient(128, size, 128, 0);
+    grad.addColorStop(0.00, '#8f9b2c');
+    grad.addColorStop(0.16, '#cbb936');
+    grad.addColorStop(0.36, '#e7d772');
+    grad.addColorStop(0.62, '#f0e7c8');
+    grad.addColorStop(0.86, '#f4efe0');
+    grad.addColorStop(1.00, '#ddd2ad');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
 
-    // Soft vertical crease shadows between the 5 scalloped lobes
-    for (let k = 0; k < 5; k++) {
-      const cx = ((k + 0.5) / 5) * size;
-      const g = ctx.createLinearGradient(cx - 18, 0, cx + 18, 0);
-      g.addColorStop(0, 'rgba(170, 148, 60, 0)');
-      g.addColorStop(0.5, 'rgba(165, 145, 58, 0.24)');
-      g.addColorStop(1, 'rgba(170, 148, 60, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(cx - 18, 0, 36, size);
-    }
+    // Strong soft edge AO so overlapping white-yellow petals separate crisply
+    const sideShade = ctx.createLinearGradient(0, 0, size, 0);
+    sideShade.addColorStop(0.00, 'rgba(98, 82, 30, 0.44)');
+    sideShade.addColorStop(0.18, 'rgba(130, 108, 42, 0.14)');
+    sideShade.addColorStop(0.50, 'rgba(255, 255, 255, 0)');
+    sideShade.addColorStop(0.82, 'rgba(130, 108, 42, 0.14)');
+    sideShade.addColorStop(1.00, 'rgba(98, 82, 30, 0.44)');
+    ctx.fillStyle = sideShade;
+    ctx.fillRect(0, 0, size, size);
 
-    // Authentic fine throat veining converging toward base
-    ctx.strokeStyle = 'rgba(196, 165, 48, 0.22)';
-    ctx.lineWidth = 1.1;
-    for (let i = 0; i < 40; i++) {
-      const x = (i / 40) * size;
+    // Clear visible golden-olive central midrib & radiating botanical veins
+    ctx.strokeStyle = 'rgba(154, 126, 26, 0.56)';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(128, size);
+    ctx.lineTo(128, 12);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(162, 134, 38, 0.42)';
+    ctx.lineWidth = 1.9;
+    for (let i = -6; i <= 6; i++) {
+      if (i === 0) continue;
       ctx.beginPath();
-      ctx.moveTo(x, size);
-      ctx.lineTo(x + Math.sin(i * 1.4) * 3, 18);
+      ctx.moveTo(128 + i * 5, size);
+      ctx.quadraticCurveTo(128 + i * 15, size * 0.52, 128 + i * 21, 8);
       ctx.stroke();
     }
 
-    // Honey-amber & olive-ochre nectar-guide speckles concentrated on the upper dorsal lobe (u ~ 0.1)
-    const dorsalX = size * 0.10;
-    for (let i = 0; i < 65; i++) {
-      const dx = (Math.random() - 0.5) * 38;
-      const dy = Math.random() * 115;
-      const fx = (dorsalX + dx + size) % size;
-      const fy = size - 55 - dy;
-      const r = 1.2 + Math.random() * 2.1;
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(161, 98, 7, 0.62)' : 'rgba(190, 140, 22, 0.58)';
+    // Clearly noticeable honey-amber / cinnamon-gold rhododendron freckles
+    const dotCount = freckleStrength === 'heavy' ? 56 : 16;
+    for (let i = 0; i < dotCount; i++) {
+      const spreadX = freckleStrength === 'heavy' ? 116 : 70;
+      const fx = 128 + (Math.random() - 0.5) * spreadX;
+      const fy = size - 56 - Math.random() * (freckleStrength === 'heavy' ? 142 : 95);
+      const r = (freckleStrength === 'heavy' ? 3.2 : 2.3) + Math.random() * 2.6;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(146, 64, 14, 0.80)' : 'rgba(180, 108, 14, 0.72)';
       ctx.beginPath();
-      ctx.ellipse(fx, fy, r * 0.78, r * 1.25, 0, 0, Math.PI * 2);
+      ctx.ellipse(fx, fy, r * 0.82, r * 1.25, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Faint warm-blush edge kiss on outer scalloped tips
-    const lip = ctx.createLinearGradient(0, 0, 0, 20);
-    lip.addColorStop(0, 'rgba(255, 244, 214, 0.55)');
-    lip.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = lip;
-    ctx.fillRect(0, 0, size, 20);
+    // Soft warm-gold edge hairline tracing the scalloped rim
+    const topRim = ctx.createLinearGradient(0, 0, 0, 12);
+    topRim.addColorStop(0.00, 'rgba(138, 114, 42, 0.42)');
+    topRim.addColorStop(1.00, 'rgba(138, 114, 42, 0)');
+    ctx.fillStyle = topRim;
+    ctx.fillRect(0, 0, size, 12);
 
-    addVelvetGrain(ctx, size, 0.025);
-    const tex = finalizeTex(canvas, true);
-    tex.wrapS = THREE.RepeatWrapping;
-    return tex;
+    addVelvetGrain(ctx, size, 0.04);
+    return finalizeTex(canvas, true);
   }
 
   function createLeafTexture(variant) {
@@ -422,7 +435,8 @@
       tulipRed: createTulipPetalTexture('red'),
       tulipCream: createTulipPetalTexture('cream'),
       petalBump: createPetalBumpTexture(false),
-      rhodoCorolla: createRhododendronCorollaTexture(),
+      rhodoPetal: createRhododendronPetalTexture('light'),
+      rhodoFreckled: createRhododendronPetalTexture('heavy'),
       leaf: createLeafTexture('tulip'),
       rhodoLeaf: createLeafTexture('rhodo'),
       butterflyCyan: createButterflyWingTexture({ inner: '#e0f2fe', mid: '#38bdf8', outer: '#0284c7' }),

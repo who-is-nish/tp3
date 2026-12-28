@@ -105,15 +105,15 @@
     const { mergeGeometries, makeTransform } = BouquetApp.geoHelpers;
 
     const primitives = {
-      tepalA: createSpiderTepalGeometry(0.28, 0.044, 0.21, 7.2),
-      tepalB: createSpiderTepalGeometry(0.25, 0.040, 0.18, 6.4),
-      tube: new THREE.CylinderGeometry(0.014, 0.008, 0.056, 6),
-      ovary: new THREE.SphereGeometry(0.014, 6, 5),
-      stamen: new THREE.TubeGeometry(createStamenCurve(0.29, 0.25, 0.20), 10, 0.0028, 4, false),
-      pistil: new THREE.TubeGeometry(createStamenCurve(0.34, 0.29, -0.16), 10, 0.0034, 4, false),
-      anther: new THREE.SphereGeometry(0.0095, 5, 4),
-      pedicel: new THREE.CylinderGeometry(0.008, 0.006, 0.115, 5),
-      bract: new THREE.PlaneGeometry(0.06, 0.13, 2, 4)
+      tepalA: createSpiderTepalGeometry(0.29, 0.060, 0.21, 7.2),
+      tepalB: createSpiderTepalGeometry(0.26, 0.054, 0.18, 6.4),
+      tube: new THREE.CylinderGeometry(0.015, 0.009, 0.058, 6),
+      ovary: new THREE.SphereGeometry(0.015, 6, 5),
+      stamen: new THREE.TubeGeometry(createStamenCurve(0.29, 0.25, 0.20), 10, 0.0036, 4, false),
+      pistil: new THREE.TubeGeometry(createStamenCurve(0.34, 0.29, -0.16), 10, 0.0042, 4, false),
+      anther: new THREE.SphereGeometry(0.0105, 5, 4),
+      pedicel: new THREE.CylinderGeometry(0.009, 0.006, 0.115, 5),
+      bract: new THREE.PlaneGeometry(0.062, 0.135, 2, 4)
     };
 
     // Assemble a lush 5-bloom radiating Lycoris umbel merged by material
@@ -173,29 +173,29 @@
     const tepalMat = new THREE.MeshPhysicalMaterial({
       map: isRed ? textures.spiderLilyRed : textures.spiderLilyPinkWhite,
       bumpMap: textures.spiderBump,
-      bumpScale: 0.012,
-      emissive: isRed ? 0x9f1239 : 0xf472b6,
-      emissiveIntensity: isRed ? 0.14 : 0.08,
-      roughness: 0.44,
-      sheen: 0.45,
-      sheenColor: new THREE.Color(isRed ? 0xfda4af : 0xfff1f2),
+      bumpScale: 0.022,
+      emissive: isRed ? 0x9f1239 : 0xbe185d,
+      emissiveIntensity: isRed ? 0.10 : 0.03,
+      roughness: isRed ? 0.48 : 0.54,
+      sheen: isRed ? 0.35 : 0.20,
+      sheenColor: new THREE.Color(isRed ? 0xfda4af : 0xf4a3c3),
       side: THREE.DoubleSide
     });
     tepalMat.userData.baseEmissive = tepalMat.emissiveIntensity;
 
     const stamenMat = new THREE.MeshStandardMaterial({
-      color: isRed ? 0xfb5b75 : 0xfce7f3,
-      emissive: isRed ? 0xe11d48 : 0xf9a8d4,
-      emissiveIntensity: isRed ? 0.22 : 0.14,
-      roughness: 0.42
+      color: isRed ? 0xfb5b75 : 0xe879a5,
+      emissive: isRed ? 0xe11d48 : 0xbe185d,
+      emissiveIntensity: isRed ? 0.16 : 0.06,
+      roughness: 0.46
     });
     stamenMat.userData.baseEmissive = stamenMat.emissiveIntensity;
 
     const antherMat = new THREE.MeshStandardMaterial({
-      color: isRed ? 0xfde047 : 0xfef08a,
-      emissive: 0xd97706,
-      emissiveIntensity: 0.28,
-      roughness: 0.40
+      color: isRed ? 0xf59e0b : 0xd97706,
+      emissive: 0x92400e,
+      emissiveIntensity: 0.14,
+      roughness: 0.44
     });
     antherMat.userData.baseEmissive = antherMat.emissiveIntensity;
 

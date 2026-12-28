@@ -256,7 +256,7 @@ Grateful to have you all around. Wishing you the best for 2027!`;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.98;
 
     const scene = new THREE.Scene();
 
@@ -298,27 +298,27 @@ Grateful to have you all around. Wishing you the best for 2027!`;
 
     /* ------------------------------------------------------------
        SYMMETRIC 360° BOTANICAL LIGHTING
-       Sculpts waxy tulip cups, crinkled silk tepals & porcelain bells
+       Balanced contrast so white/cream petals show every fold & vein
     ------------------------------------------------------------ */
-    const ambientLight = new THREE.AmbientLight(0xfdf8f5, 0.56);
+    const ambientLight = new THREE.AmbientLight(0xf6f2ee, 0.44);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x26293a, 0.62);
+    const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x202438, 0.50);
     scene.add(hemiLight);
 
-    const frontLight = new THREE.DirectionalLight(0xfff6ea, 0.88);
+    const frontLight = new THREE.DirectionalLight(0xfff5e6, 0.80);
     frontLight.position.set(2.8, 4.4, 4.2);
     scene.add(frontLight);
 
-    const backLight = new THREE.DirectionalLight(0xf0f4ff, 0.82);
+    const backLight = new THREE.DirectionalLight(0xeef2ff, 0.72);
     backLight.position.set(-2.8, 4.0, -4.2);
     scene.add(backLight);
 
-    const sideRimLight = new THREE.DirectionalLight(0xffeef4, 0.38);
+    const sideRimLight = new THREE.DirectionalLight(0xffeef4, 0.34);
     sideRimLight.position.set(4.5, 2.0, -1.5);
     scene.add(sideRimLight);
 
-    const topLight = new THREE.DirectionalLight(0xfffdf8, 0.48);
+    const topLight = new THREE.DirectionalLight(0xfffdf8, 0.38);
     topLight.position.set(0, 6.2, 0.5);
     scene.add(topLight);
 

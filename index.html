@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Garden of Magic 💐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/bouquet.css">
+</head>
+<body class="bouquet-page">
+
+  <canvas id="cursor-sparkles" aria-hidden="true"></canvas>
+
+  <main class="bouquet-stage" id="bouquetCanvasBox">
+    <canvas id="bouquet-canvas" aria-label="Interactive 3D glowing flower bouquet"></canvas>
+
+    <header class="bouquet-header">
+      <h1 class="bouquet-title">A Little Garden of Magic</h1>
+      <p class="bouquet-subtitle">Some flowers are too beautiful to exist only in gardens.</p>
+    </header>
+
+    <div class="bouquet-controls-wrap">
+      <div class="bouquet-controls">
+        <button
+          type="button"
+          class="magic-btn primary"
+          id="revealMessageBtn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="secretMessageModal"
+        >
+          Read Thank You Note ✉️
+        </button>
+        <button type="button" class="magic-btn secondary" id="replayBloomBtn">
+          Replay Bloom ✨
+        </button>
+      </div>
+      <p class="bouquet-hint">Tap any flower to make it glow • Click the bouquet for hearts • Drag to turn</p>
+    </div>
+  </main>
+
+  <!-- Right-Side Thank You Letter Panel -->
+  <aside class="secret-modal-overlay" id="secretMessageModal" aria-hidden="true">
+    <div
+      class="secret-modal-card"
+      id="secretModalCard"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="secretModalTitle"
+    >
+      <button type="button" class="secret-close" id="secretCloseBtn" aria-label="Close letter">✕</button>
+      <div class="secret-ornament" aria-hidden="true">💐✨</div>
+      <h2 class="secret-heading" id="secretModalTitle">Thank You for 2026</h2>
+      <div class="secret-letter-box" id="secretLetterBox">
+        <p id="secretLetterText"></p>
+      </div>
+      <p class="secret-signature">— Grateful to have you all as friends ✨</p>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="js/bouquet/textures.js"></script>
+  <script src="js/bouquet/flowerGeos.js"></script>
+  <script src="js/bouquet/spiderLily.js"></script>
+  <script src="js/bouquet/tulip.js"></script>
+  <script src="js/bouquet/rhododendron.js"></script>
+  <script src="js/bouquet/flowers.js"></script>
+  <script src="js/bouquet/particles.js"></script>
+  <script src="js/bouquet/butterflies.js"></script>
+  <script src="js/bouquet/scene.js"></script>
+</body>
+</html>
